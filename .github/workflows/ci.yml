@@ -1,0 +1,20 @@
+name: Synthetic Regression Demo CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+jobs:
+  run-demo:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install dependencies
+        run: python -m pip install numpy pandas matplotlib scikit-learn
+      - name: Run demo without opening a plot window
+        env:
+          MPLBACKEND: Agg
+        run: python SCT_01.py < /dev/null
