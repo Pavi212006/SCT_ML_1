@@ -111,6 +111,8 @@ def main():
         print(f"Predicted synthetic target: {prediction:.2f}")
         print("This is not a real-world price estimate.")
 
+    except EOFError:
+        print("No interactive input was provided; skipping the example prediction.")
     except ValueError as error:
         print(f"Invalid input: {error}")
 
